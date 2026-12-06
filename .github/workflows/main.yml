@@ -34,7 +34,8 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
 
       - name: Build docs
-        run: '[[ -d public ]] || npm run build:docs'
+        # no release -> prepublishOnly didn't run, so dist/ (needed by build:docs) is missing too
+        run: '[[ -d public ]] || npm run build'
 
       - name: Publish pages
         uses: JamesIves/github-pages-deploy-action@v4
